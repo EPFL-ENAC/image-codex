@@ -27,7 +27,7 @@ async def create_composition(
     for image in composition.images:
         with BytesIO(requests.get(image.url).content) as file:
             with Image.open(file) as img:
-                img.thumbnail((image.width, image.height), Image.ANTIALIAS)
+                img.thumbnail((image.width, image.height), Image.LANCZOS)
                 composedImage.paste(img, (image.x, image.y))
     with BytesIO() as file:
         composedImage.save(file, format=get_pil_format(mimetype))
